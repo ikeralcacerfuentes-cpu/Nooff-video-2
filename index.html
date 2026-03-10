@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Nooff</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Nooff" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Splash -->
+  <div id="splash" class="splash">
+    <div class="splash-card">
+      <img class="splash-icon" src="icon-192.png" alt="Nooff" />
+      <div class="splash-title">Nooff</div>
+      <div class="splash-sub">Seguridad · Recuperación</div>
+      <div class="splash-loader"></div>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app" id="app" aria-hidden="true">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img class="topbar-icon" src="icon-192.png" alt="Nooff" />
+        <div class="topbar-text">
+          <div class="topbar-title" id="topTitle">Nooff</div>
+          <div class="topbar-sub" id="topSub">Inicio</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="iconbtn" id="btnReset" title="Restablecer" aria-label="Restablecer">↺</button>
+      </div>
+    </header>
+
+    <main class="view" id="view"></main>
+
+    <nav class="tabbar">
+      <button class="tab" data-route="#/home" id="tabHome">
+        <span class="tab-ic">⌂</span>
+        <span class="tab-tx">Inicio</span>
+      </button>
+      <button class="tab" data-route="#/devices" id="tabDevices">
+        <span class="tab-ic">◎</span>
+        <span class="tab-tx">Dispositivo</span>
+      </button>
+      <button class="tab" data-route="#/search" id="tabSearch">
+        <span class="tab-ic">⦿</span>
+        <span class="tab-tx">Buscar</span>
+      </button>
+      <button class="tab" data-route="#/police" id="tabPolice">
+        <span class="tab-ic">⌁</span>
+        <span class="tab-tx">Policía</span>
+      </button>
+      <button class="tab" data-route="#/settings" id="tabSettings">
+        <span class="tab-ic">⚙︎</span>
+        <span class="tab-tx">Ajustes</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Modal (consentimiento) -->
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-title" id="modalTitle">Compartir con Policía</div>
+        <div class="modal-text" id="modalText"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="modalCancel">Cancelar</button>
+          <button class="btn" id="modalAccept">Acepto compartir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js"));
+    }
+  </script>
+
+  <script src="demoData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
